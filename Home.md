@@ -1,4 +1,4 @@
-this page will be updated by Management and System Architecture
+hopefully you can extract some info out of this mess. Ts
 
 =Introduction for Next Year's students=
 hi.
@@ -10,7 +10,7 @@ the detailed documentation can be viewed in corresponding part of webpage, in th
 ==how to get the project working==
 we start with this section first, because i want to show you the proof, that there is something working already. so we are not documenting some abstract theory.
 
-step 1: open ubuntu where xilinx XPS is installed and downlod repository from this link: https://github.com/SoCdesign/inputboard if you have no knowledge how to use github, some small manual is already written on the given link. switch to branch: onthewayofperfection, by command: git checkout onthewayofperfection
+step 1: open ubuntu where xilinx XPS is installed and downlod repository from this link: https://github.com/tsotnep/vhdl_soc_audio_mixer if you have no knowledge how to use github, some small manual is already written on the given link. switch to branch: onthewayofperfection, by command: git checkout onthewayofperfection
 
 step 2: plug 4gb sd card, into computer(make sure ubuntu will see that), if that sd card and computer were used for same purpose before, 
 
@@ -102,13 +102,6 @@ here is the Diagram, where you can add some changes, so be CAREFUL
 * '1' is reset
 * bit-width of AXI bus is 32 bit, bitwidth of audi is 24 (24 + 24)
 
-=Repositories=
-https://github.com/SoCdesign
-Email uibokarl@gmail.com to gain access. Everyone who has access can add members.
-
-Further instructions in the README here
-https://github.com/SoCdesign/inputboard
-
 =Input board IP layout=
 
 https://drive.google.com/file/d/0B2xvqv-h-gKlOExfajFhMFlTQTg/view?usp=sharing
@@ -185,12 +178,12 @@ echo 1B00000000 > /proc/superip<br />
 
 =driver remarks=
 ==inputboard driver==
-https://github.com/SoCdesign/inputboard/blob/master/driver/superip.c
+https://github.com/tsotnep/vhdl_soc_audio_mixer/blob/master/driver/superip.c
 The linux drivers function on the inputboard is to fetch the distinct samples from the slv_reg28 and slv_reg29 (left and right frame respectively) registers of the "superip" hardware component over the AXI bus.
 Reading out those registers is done periodically via the handler function (line 45, 52 and 53).
 The driver uses double buffering. While one buffer is modified by the handler function (for approx. 1 second), the other buffer holds the data and can be read from user space.
 Reading the data from user space can be done via
-https://github.com/SoCdesign/inputboard/blob/master/sd_card_boot/source/source.c
+https://github.com/tsotnep/vhdl_soc_audio_mixer/blob/master/sd_card_boot/source/source.c
 
 ==audiomixer driver==
 https://github.com/SoCdesign/audiomixer/blob/master/driver/audiomixer.c
